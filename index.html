@@ -1,0 +1,1840 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title> Предлоги движения — DreamWorks Style</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --orange: #FF6B35;
+  --cyan: #06AED5;
+  --purple: #9B5DE5;
+  --pink: #F15BB5;
+  --yellow: #FEE440;
+  --green: #00F5D4;
+  --red: #EF476F;
+  --dark: #2B2D42;
+}
+
+body {
+  font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #FF6B35 0%, #F15BB5 50%, #9B5DE5 100%);
+  padding: 15px;
+  transition: background 0.8s ease;
+  overflow-x: hidden;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--dark);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Мультяшные облака на фоне */
+body::before, body::after {
+  content: '';
+  position: fixed;
+  background: rgba(255,255,255,0.15);
+  border-radius: 50%;
+  z-index: 0;
+  pointer-events: none;
+}
+body::before {
+  width: 300px; height: 100px;
+  top: 10%; left: -50px;
+  box-shadow: 60px 0 0 rgba(255,255,255,0.15), 120px 0 0 rgba(255,255,255,0.15);
+}
+body::after {
+  width: 250px; height: 80px;
+  bottom: 15%; right: -40px;
+  box-shadow: 50px 0 0 rgba(255,255,255,0.15), 100px 0 0 rgba(255,255,255,0.15);
+}
+
+.container {
+  max-width: 1500px;
+  margin: 0 auto;
+  background: white;
+  border-radius: 30px;
+  box-shadow: 0 25px 80px rgba(0,0,0,0.4), 0 0 0 8px rgba(255,255,255,0.3);
+  overflow: hidden;
+  position: relative;
+  z-index: 1;
+}
+
+header {
+  background: linear-gradient(135deg, var(--yellow) 0%, var(--orange) 50%, var(--pink) 100%);
+  color: white;
+  text-align: center;
+  padding: 40px 20px;
+  position: relative;
+  text-shadow: 2px 2px 0 rgba(43,45,66,0.4);
+  border-bottom: 6px solid var(--dark);
+}
+
+header h1 {
+  font-size: 3.5em;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: white;
+  margin-bottom: 10px;
+}
+
+header p {
+  font-size: 1.4em;
+  opacity: 1;
+  margin-top: 10px;
+  font-weight: 500;
+}
+
+.sound-toggle {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  background: var(--dark);
+  color: var(--yellow);
+  border: 3px solid var(--dark);
+  border-radius: 50%;
+  width: 55px;
+  height: 55px;
+  font-size: 1.6em;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 5px 0 rgba(0,0,0,0.3);
+}
+.sound-toggle:hover { transform: scale(1.1); }
+.sound-toggle:active { transform: scale(0.95); box-shadow: 0 2px 0 rgba(0,0,0,0.3); }
+
+/* Табы */
+.tabs-nav {
+  display: flex;
+  flex-wrap: wrap;
+  background: linear-gradient(135deg, var(--cyan) 0%, var(--purple) 100%);
+  padding: 15px;
+  gap: 10px;
+  justify-content: center;
+  border-bottom: 6px solid var(--dark);
+}
+
+.tab-btn {
+  padding: 14px 22px;
+  font-size: 1.05em;
+  font-weight: 600;
+  border: 3px solid var(--dark);
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.3s;
+  background: white;
+  color: var(--dark);
+  box-shadow: 0 5px 0 var(--dark);
+  font-family: inherit;
+  position: relative;
+  line-height: 1.3;
+}
+
+.tab-btn:hover { transform: translateY(-3px); box-shadow: 0 8px 0 var(--dark); }
+.tab-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--dark); }
+.tab-btn.active {
+  background: var(--yellow);
+  color: var(--dark);
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 var(--dark);
+}
+.tab-btn.completed::after {
+  content: '⭐';
+  position: absolute;
+  top: -12px;
+  right: -12px;
+  font-size: 1.6em;
+  animation: bounce 1s ease infinite;
+}
+
+@keyframes bounce {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.3) rotate(15deg); }
+}
+
+.content-area {
+  padding: 35px;
+  min-height: 600px;
+}
+
+.tab-content { display: none; animation: fadeIn 0.6s ease; }
+.tab-content.active { display: block; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.topic-title {
+  font-size: 2.8em;
+  color: var(--dark);
+  text-align: center;
+  margin-bottom: 15px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.topic-subtitle {
+  font-size: 1.4em;
+  color: var(--purple);
+  text-align: center;
+  margin-bottom: 35px;
+  font-weight: 600;
+}
+
+.explanation-box {
+  background: linear-gradient(135deg, var(--yellow) 0%, var(--orange) 100%);
+  border-radius: 25px;
+  padding: 30px;
+  margin-bottom: 30px;
+  border: 5px solid var(--dark);
+  box-shadow: 8px 8px 0 var(--dark);
+  position: relative;
+}
+
+.explanation-box::before {
+  content: '💡';
+  position: absolute;
+  top: -25px;
+  left: 25px;
+  font-size: 2.5em;
+  background: white;
+  border-radius: 50%;
+  width: 55px;
+  height: 55px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 4px solid var(--dark);
+  box-shadow: 3px 3px 0 var(--dark);
+}
+
+.explanation-box h3 {
+  font-size: 1.8em;
+  color: var(--dark);
+  margin-bottom: 15px;
+  margin-top: 20px;
+  font-weight: 700;
+}
+
+.explanation-box p {
+  font-size: 1.2em;
+  color: var(--dark);
+  line-height: 1.7;
+  font-weight: 500;
+}
+
+/* Карточки примеров */
+.examples-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+  margin-bottom: 40px;
+}
+
+.example-card {
+  background: white;
+  border-radius: 25px;
+  padding: 20px;
+  border: 5px solid var(--dark);
+  box-shadow: 8px 8px 0 var(--dark);
+  transition: transform 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.example-card:hover {
+  transform: translateY(-8px) rotate(-1deg);
+  box-shadow: 12px 12px 0 var(--dark);
+}
+
+.example-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 8px;
+  background: linear-gradient(90deg, var(--orange), var(--pink), var(--purple), var(--cyan));
+}
+
+.example-card .emoji-icon {
+  font-size: 4.5em;
+  text-align: center;
+  margin: 15px 0;
+  line-height: 1;
+  filter: drop-shadow(3px 3px 0 var(--dark));
+}
+
+.example-card .preposition {
+  font-size: 2.3em;
+  font-weight: 800;
+  color: var(--orange);
+  text-align: center;
+  margin: 10px 0;
+  letter-spacing: 1px;
+}
+
+.example-card .meaning {
+  font-size: 1.2em;
+  color: var(--purple);
+  text-align: center;
+  margin-bottom: 15px;
+  font-weight: 700;
+  background: var(--yellow);
+  padding: 8px;
+  border-radius: 15px;
+  border: 3px solid var(--dark);
+}
+
+.example-card .sentence {
+  font-size: 1.2em;
+  color: var(--dark);
+  background: #f0f4ff;
+  padding: 15px;
+  border-radius: 15px;
+  border: 3px solid var(--cyan);
+  margin-bottom: 10px;
+  font-weight: 600;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.example-card .translation {
+  font-size: 1.05em;
+  font-style: italic;
+  text-align: center;
+  font-weight: 600;
+  background: var(--dark);
+  color: var(--yellow);
+  padding: 8px;
+  border-radius: 10px;
+}
+
+/* Секция квиза */
+.quiz-section {
+  background: linear-gradient(135deg, var(--cyan) 0%, var(--purple) 100%);
+  border-radius: 30px;
+  padding: 30px;
+  margin-top: 30px;
+  border: 5px solid var(--dark);
+  box-shadow: 10px 10px 0 var(--dark);
+}
+
+.quiz-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.quiz-title {
+  font-size: 1.8em;
+  color: white;
+  font-weight: 800;
+  text-shadow: 2px 2px 0 var(--dark);
+}
+
+.quiz-progress {
+  font-size: 1.1em;
+  color: var(--dark);
+  background: var(--yellow);
+  padding: 10px 20px;
+  border-radius: 20px;
+  font-weight: 700;
+  border: 3px solid var(--dark);
+}
+
+.progress-bar {
+  width: 100%;
+  height: 22px;
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  margin-bottom: 25px;
+  border: 3px solid var(--dark);
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--yellow), var(--orange));
+  transition: width 0.5s ease;
+  border-radius: 10px;
+}
+
+.quiz-question {
+  background: white;
+  border-radius: 25px;
+  padding: 30px;
+  margin-bottom: 20px;
+  border: 5px solid var(--dark);
+  box-shadow: 6px 6px 0 var(--dark);
+}
+
+.quiz-question .q-number {
+  font-size: 1.1em;
+  color: var(--purple);
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.quiz-question .q-text {
+  font-size: 1.5em;
+  color: var(--dark);
+  margin-bottom: 20px;
+  line-height: 1.5;
+  font-weight: 600;
+  text-align: center;
+}
+
+.quiz-question .q-text .blank {
+  display: inline-block;
+  min-width: 160px;
+  border-bottom: 5px dashed var(--orange);
+  margin: 0 8px;
+  text-align: center;
+  color: var(--orange);
+  font-weight: 700;
+  padding: 0 10px;
+}
+
+.quiz-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+}
+
+.quiz-option {
+  font-size: 1.35em;
+  padding: 18px;
+  border: 4px solid var(--dark);
+  border-radius: 18px;
+  background: white;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-weight: 600;
+  color: var(--dark);
+  font-family: inherit;
+  box-shadow: 0 5px 0 var(--dark);
+  line-height: 1.3;
+}
+
+.quiz-option:hover:not(:disabled) {
+  background: var(--yellow);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 0 var(--dark);
+}
+
+.quiz-option:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 var(--dark);
+}
+
+.quiz-option.correct {
+  background: var(--green) !important;
+  color: var(--dark) !important;
+  border-color: var(--dark);
+  animation: pulse 0.5s ease;
+}
+
+.quiz-option.wrong {
+  background: var(--red) !important;
+  color: white !important;
+  border-color: var(--dark);
+  animation: shake 0.5s ease;
+}
+
+@keyframes pulse {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.06) rotate(-2deg); }
+}
+
+@keyframes shake {
+  0%,100% { transform: translateX(0); }
+  25% { transform: translateX(-8px) rotate(-2deg); }
+  75% { transform: translateX(8px) rotate(2deg); }
+}
+
+/* Fill in blank */
+.fill-blank-container {
+  background: white;
+  border-radius: 25px;
+  padding: 25px;
+  margin-bottom: 15px;
+  border: 5px solid var(--dark);
+  box-shadow: 6px 6px 0 var(--dark);
+}
+
+.fill-sentence {
+  font-size: 1.35em;
+  color: var(--dark);
+  text-align: center;
+  margin-bottom: 15px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.fill-sentence .blank-line {
+  display: inline-block;
+  min-width: 140px;
+  border-bottom: 5px solid var(--orange);
+  margin: 0 5px;
+  vertical-align: bottom;
+}
+
+.fill-input {
+  font-size: 1.3em;
+  padding: 10px 15px;
+  border: 4px solid var(--dark);
+  border-radius: 15px;
+  width: 200px;
+  text-align: center;
+  font-weight: 600;
+  font-family: inherit;
+  color: var(--dark);
+  outline: none;
+  box-shadow: 4px 4px 0 var(--dark);
+}
+
+.fill-input:focus {
+  background: var(--yellow);
+  transform: scale(1.05);
+}
+
+.fill-input.correct { background: var(--green); }
+.fill-input.wrong { background: var(--red); color: white; }
+
+.hint-btn {
+  background: var(--yellow);
+  color: var(--dark);
+  border: 3px solid var(--dark);
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  font-size: 1.4em;
+  cursor: pointer;
+  margin-left: 10px;
+  box-shadow: 3px 3px 0 var(--dark);
+  transition: all 0.2s;
+  font-family: inherit;
+  font-weight: 700;
+  vertical-align: middle;
+}
+
+.hint-btn:hover { transform: scale(1.1) rotate(10deg); }
+
+.hint-text {
+  background: var(--yellow);
+  border: 3px solid var(--dark);
+  border-radius: 15px;
+  padding: 10px 15px;
+  margin-top: 10px;
+  font-size: 1.1em;
+  color: var(--dark);
+  font-weight: 600;
+  display: none;
+  box-shadow: 4px 4px 0 var(--dark);
+}
+
+.hint-text.show { display: block; animation: fadeIn 0.3s; }
+
+.check-btn {
+  font-size: 1.25em;
+  padding: 14px 32px;
+  background: var(--orange);
+  color: white;
+  border: 4px solid var(--dark);
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: 700;
+  margin-top: 15px;
+  font-family: inherit;
+  box-shadow: 5px 5px 0 var(--dark);
+  transition: all 0.2s;
+}
+
+.check-btn:hover { transform: translateY(-3px); box-shadow: 8px 8px 0 var(--dark); }
+.check-btn:active { transform: translateY(3px); box-shadow: 2px 2px 0 var(--dark); }
+
+/* Cloze text */
+.cloze-container {
+  background: linear-gradient(135deg, #fff5e6, #ffe0f0);
+  border-radius: 25px;
+  padding: 30px;
+  margin-bottom: 20px;
+  border: 5px solid var(--dark);
+  box-shadow: 8px 8px 0 var(--dark);
+}
+
+.cloze-title {
+  font-size: 1.6em;
+  color: var(--dark);
+  margin-bottom: 15px;
+  text-align: center;
+  font-weight: 800;
+}
+
+.cloze-text {
+  font-size: 1.3em;
+  color: var(--dark);
+  line-height: 2.2;
+  font-weight: 500;
+}
+
+.cloze-text .blank-input {
+  font-size: 1.1em;
+  padding: 6px 12px;
+  border: 3px solid var(--purple);
+  border-radius: 10px;
+  width: 140px;
+  text-align: center;
+  font-family: inherit;
+  font-weight: 600;
+  color: var(--dark);
+  background: white;
+  margin: 0 5px;
+  outline: none;
+  box-shadow: 3px 3px 0 var(--dark);
+}
+
+.cloze-text .blank-input.correct { background: var(--green); border-color: var(--dark); }
+.cloze-text .blank-input.wrong { background: var(--red); color: white; border-color: var(--dark); }
+
+.cloze-hint-btn {
+  background: var(--cyan);
+  color: white;
+  border: 3px solid var(--dark);
+  border-radius: 20px;
+  padding: 6px 16px;
+  font-size: 1em;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 700;
+  margin: 0 5px;
+  box-shadow: 3px 3px 0 var(--dark);
+  transition: all 0.2s;
+  vertical-align: middle;
+}
+
+.cloze-hint-btn:hover { transform: scale(1.1); }
+.cloze-hint-btn.revealed { background: var(--purple); }
+
+.feedback {
+  margin-top: 20px;
+  padding: 20px;
+  border-radius: 20px;
+  font-size: 1.3em;
+  font-weight: 700;
+  text-align: center;
+  border: 4px solid var(--dark);
+  box-shadow: 5px 5px 0 var(--dark);
+  display: none;
+}
+
+.feedback.show { display: block; animation: fadeIn 0.5s; }
+.feedback.correct { background: var(--green); color: var(--dark); }
+.feedback.wrong { background: var(--red); color: white; }
+
+.next-btn {
+  font-size: 1.3em;
+  padding: 16px 38px;
+  background: var(--orange);
+  color: white;
+  border: 4px solid var(--dark);
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: 700;
+  margin-top: 20px;
+  font-family: inherit;
+  box-shadow: 5px 5px 0 var(--dark);
+  display: none;
+  transition: all 0.2s;
+}
+
+.next-btn.show { display: inline-block; }
+.next-btn:hover { transform: translateY(-3px); box-shadow: 8px 8px 0 var(--dark); }
+
+.quiz-result {
+  background: linear-gradient(135deg, var(--orange), var(--pink));
+  color: white;
+  border-radius: 30px;
+  padding: 40px;
+  text-align: center;
+  margin-top: 20px;
+  border: 5px solid var(--dark);
+  box-shadow: 10px 10px 0 var(--dark);
+  display: none;
+}
+
+.quiz-result.show { display: block; animation: popIn 0.6s ease; }
+
+@keyframes popIn {
+  0% { transform: scale(0.3); opacity: 0; }
+  60% { transform: scale(1.1); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.quiz-result h2 {
+  font-size: 2.4em;
+  margin-bottom: 20px;
+  font-weight: 800;
+  text-shadow: 2px 2px 0 var(--dark);
+}
+
+.quiz-result .score {
+  font-size: 4em;
+  font-weight: 800;
+  margin: 20px 0;
+  text-shadow: 3px 3px 0 var(--dark);
+}
+
+.quiz-result .stars { font-size: 3em; margin: 20px 0; filter: drop-shadow(3px 3px 0 var(--dark)); }
+
+.quiz-result .message {
+  font-size: 1.4em;
+  margin: 20px 0;
+  font-weight: 600;
+}
+
+.restart-btn {
+  font-size: 1.3em;
+  padding: 16px 38px;
+  background: var(--yellow);
+  color: var(--dark);
+  border: 4px solid var(--dark);
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: 700;
+  margin-top: 20px;
+  font-family: inherit;
+  box-shadow: 5px 5px 0 var(--dark);
+  transition: all 0.2s;
+}
+
+.restart-btn:hover { transform: translateY(-3px); box-shadow: 8px 8px 0 var(--dark); }
+
+.score-board {
+  background: linear-gradient(135deg, var(--yellow), var(--orange));
+  padding: 18px;
+  text-align: center;
+  font-size: 1.4em;
+  font-weight: 700;
+  color: var(--dark);
+  border-bottom: 5px solid var(--dark);
+  font-family: inherit;
+  letter-spacing: 0.5px;
+}
+
+.score-board span {
+  background: white;
+  border: 3px solid var(--dark);
+  padding: 5px 15px;
+  border-radius: 15px;
+  margin: 0 8px;
+  display: inline-block;
+  box-shadow: 3px 3px 0 var(--dark);
+}
+
+@media (max-width: 768px) {
+  header h1 { font-size: 2em; }
+  .topic-title { font-size: 2em; }
+  .content-area { padding: 20px; }
+  .quiz-question .q-text { font-size: 1.2em; }
+  .fill-sentence, .cloze-text { font-size: 1.05em; }
+  body::before, body::after { display: none; }
+  .example-card .preposition { font-size: 1.8em; }
+  .quiz-option { font-size: 1.15em; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <button class="sound-toggle" id="soundBtn" onclick="toggleSound()">🔊</button>
+    <h1>🎯 ПРЕДЛОГИ ДВИЖЕНИЯ</h1>
+    <p>Интерактивный справочник • Уровень A1+ • DreamWorks Style</p>
+  </header>
+
+  <div class="score-board">
+    🏆 Очки: <span id="totalScore">0</span> | 🌟 Пройдено: <span id="completedCount">0</span>/8 | 🎯 Серия: <span id="streak">0</span>
+  </div>
+
+  <nav class="tabs-nav">
+    <button class="tab-btn active" onclick="showTab(0)">📘 Введение</button>
+    <button class="tab-btn" onclick="showTab(1)">🕳️ INTO/OUT OF</button>
+    <button class="tab-btn" onclick="showTab(2)">️ OVER/UNDER</button>
+    <button class="tab-btn" onclick="showTab(3)">🔄 THROUGH/ACROSS</button>
+    <button class="tab-btn" onclick="showTab(4)">➡️ ALONG/PAST</button>
+    <button class="tab-btn" onclick="showTab(5)">🎯 TOWARDS</button>
+    <button class="tab-btn" onclick="showTab(6)">⬆️⬇️ UP/DOWN</button>
+    <button class="tab-btn" onclick="showTab(7)"> ФИНАЛ</button>
+  </nav>
+
+  <div class="content-area">
+
+    <!-- TAB 0: ВВЕДЕНИЕ -->
+    <div class="tab-content active" id="tab-0">
+      <h2 class="topic-title"> Что такое предлоги движения?</h2>
+      <p class="topic-subtitle">Учимся говорить о направлении!</p>
+
+      <div class="explanation-box">
+        <h3>Простое объяснение</h3>
+        <p><strong>Предлоги движения</strong> — это маленькие слова, которые показывают, <strong>куда</strong> или <strong>как</strong> кто-то двигается. Они отвечают на вопрос "Куда?" или "Как?".</p>
+        <p style="margin-top:15px;">Например: "The cat jumped <strong style='color:var(--orange);'>over</strong> the fence" — Кот перепрыгнул <strong>через</strong> забор. Слово "over" показывает, как именно двигался кот!</p>
+      </div>
+
+      <div class="examples-grid">
+        <div class="example-card">
+          <div class="emoji-icon">🏃</div>
+          <div class="preposition">into</div>
+          <div class="meaning">внутрь, в</div>
+          <div class="sentence">He walks <strong>into</strong> the room.</div>
+          <div class="translation">Он входит в комнату.</div>
+        </div>
+        <div class="example-card">
+          <div class="emoji-icon">🐦</div>
+          <div class="preposition">over</div>
+          <div class="meaning">над, через</div>
+          <div class="sentence">The bird flies <strong>over</strong> the house.</div>
+          <div class="translation">Птица летит над домом.</div>
+        </div>
+        <div class="example-card">
+          <div class="emoji-icon">🚶♀️</div>
+          <div class="preposition">along</div>
+          <div class="meaning">вдоль</div>
+          <div class="sentence">We walk <strong>along</strong> the street.</div>
+          <div class="translation">Мы идём вдоль улицы.</div>
+        </div>
+        <div class="example-card">
+          <div class="emoji-icon">️</div>
+          <div class="preposition">up</div>
+          <div class="meaning">вверх</div>
+          <div class="sentence">She runs <strong>up</strong> the hill.</div>
+          <div class="translation">Она бежит вверх по холму.</div>
+        </div>
+      </div>
+
+      <!-- QUIZ -->
+      <div class="quiz-section">
+        <div class="quiz-header">
+          <div class="quiz-title"> Мини-квиз: Проверь себя!</div>
+          <div class="quiz-progress">Вопрос <span id="q0-num">1</span>/10</div>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="q0-progress" style="width:10%"></div></div>
+        <div id="q0-container"></div>
+        <button class="next-btn" id="q0-next" onclick="nextQuestion(0)">Следующий вопрос ➡️</button>
+        <div class="quiz-result" id="q0-result"></div>
+      </div>
+
+      <!-- FILL-IN -->
+      <div class="quiz-section" style="margin-top:30px;">
+        <div class="quiz-title" style="margin-bottom:20px;">✏️ Впиши правильный предлог</div>
+        <div id="fill0-container"></div>
+      </div>
+    </div>
+
+    <!-- TAB 1: INTO / OUT OF -->
+    <div class="tab-content" id="tab-1">
+      <h2 class="topic-title">️ INTO и OUT OF</h2>
+      <p class="topic-subtitle">Движение внутрь и наружу</p>
+
+      <div class="explanation-box">
+        <h3>Как запомнить?</h3>
+        <p><strong>INTO</strong> = движение <strong>ВНУТРЬ</strong> чего-то (снаружи → внутрь). Представь, что ты входишь в дом 🏠.</p>
+        <p style="margin-top:10px;"><strong>OUT OF</strong> = движение <strong>ИЗ</strong> чего-то (изнутри → наружу). Представь, что ты выходишь из дома 🚪.</p>
+        <p style="margin-top:10px;">💡 <strong>Подсказка:</strong> "into" и "out of" — это противоположности!</p>
+      </div>
+
+      <div class="examples-grid">
+        <div class="example-card">
+          <div class="emoji-icon">➡️🏠</div>
+          <div class="preposition">INTO</div>
+          <div class="meaning">внутрь, в</div>
+          <div class="sentence">She goes <strong>into</strong> the shop.</div>
+          <div class="translation">Она заходит в магазин.</div>
+        </div>
+        <div class="example-card">
+          <div class="emoji-icon">🐱➡️</div>
+          <div class="preposition">INTO</div>
+          <div class="meaning">внутрь</div>
+          <div class="sentence">The cat jumps <strong>into</strong> the box.</div>
+          <div class="translation">Кот прыгает в коробку.</div>
+        </div>
+        <div class="example-card">
+          <div class="emoji-icon">🏠➡️🚪</div>
+          <div class="preposition">OUT OF</div>
+          <div class="meaning">из, наружу</div>
+          <div class="sentence">He comes <strong>out of</strong> the house.</div>
+          <div class="translation">Он выходит из дома.</div>
+        </div>
+        <div class="example-card">
+          <div class="emoji-icon">🐟️💧</div>
+          <div class="preposition">OUT OF</div>
+          <div class="meaning">из</div>
+          <div class="sentence">The fish jumps <strong>out of</strong> the water.</div>
+          <div class="translation">Рыба выпрыгивает из воды.</div>
+        </div>
+      </div>
+
+      <div class="quiz-section">
+        <div class="quiz-header">
+          <div class="quiz-title">🎮 Квиз: INTO или OUT OF?</div>
+          <div class="quiz-progress">Вопрос <span id="q1-num">1</span>/10</div>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="q1-progress" style="width:10%"></div></div>
+        <div id="q1-container"></div>
+        <button class="next-btn" id="q1-next" onclick="nextQuestion(1)">Следующий вопрос ➡️</button>
+        <div class="quiz-result" id="q1-result"></div>
+      </div>
+
+      <div class="quiz-section" style="margin-top:30px;">
+        <div class="quiz-title" style="margin-bottom:20px;">✏️ Впиши: into или out of</div>
+        <div id="fill1-container"></div>
+      </div>
+    </div>
+
+    <!-- TAB 2: OVER / UNDER -->
+    <div class="tab-content" id="tab-2">
+      <h2 class="topic-title">⬆️ OVER и UNDER</h2>
+      <p class="topic-subtitle">Над и под — противоположности!</p>
+
+      <div class="explanation-box">
+        <h3>Как запомнить?</h3>
+        <p><strong>OVER</strong> = <strong>НАД</strong> или <strong>ЧЕРЕЗ</strong> (сверху). Представь мост над рекой 🌉 или прыжок через забор.</p>
+        <p style="margin-top:10px;"><strong>UNDER</strong> = <strong>ПОД</strong> (снизу). Представь кота под столом 🐱 или мяч под кроватью.</p>
+        <p style="margin-top:10px;">💡 <strong>Разница:</strong> OVER — это как "над", UNDER — как "под".</p>
+      </div>
+
+      <div class="examples-grid">
+        <div class="example-card">
+          <div class="emoji-icon">🌉</div>
+          <div class="preposition">OVER</div>
+          <div class="meaning">над, через</div>
+          <div class="sentence">The plane flies <strong>over</strong> the city.</div>
+          <div class="translation">Самолёт летит над городом.</div>
+        </div>
+        <div class="example-card">
+          <div class="emoji-icon">🐕</div>
+          <div class="preposition">OVER</div>
+          <div class="meaning">через</div>
+          <div class="sentence">The dog jumps <strong>over</strong> the fence.</div>
+          <div class="translation">Собака прыгает через забор.</div>
+        </div>
+        <div class="example-card">
+          <div class="emoji-icon">🪑</div>
+          <div class="preposition">UNDER</div>
+          <div class="meaning">под</div>
+          <div class="sentence">The cat hides <strong>under</strong> the chair.</div>
+          <div class="translation">Кот прячется под стулом.</div>
+        </div>
+        <div class="example-card">
+          <div class="emoji-icon">⚽🛏️</div>
+          <div class="preposition">UNDER</div>
+          <div class="meaning">под</div>
+          <div class="sentence">The ball rolls <strong>under</strong> the bed.</div>
+          <div class="translation">Мяч катится под кровать.</div>
+        </div>
+      </div>
+
+      <div class="quiz-section">
+        <div class="quiz-header">
+          <div class="quiz-title"> Квиз: OVER или UNDER?</div>
+          <div class="quiz-progress">Вопрос <span id="q2-num">1</span>/10</div>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="q2-progress" style="width:10%"></div></div>
+        <div id="q2-container"></div>
+        <button class="next-btn" id="q2-next" onclick="nextQuestion(2)">Следующий вопрос ➡️</button>
+        <div class="quiz-result" id="q2-result"></div>
+      </div>
+
+      <!-- CLOZE TEXT -->
+      <div class="quiz-section" style="margin-top:30px;">
+        <div class="quiz-title" style="margin-bottom:20px;">📖 Прочитай и заполни пропуски</div>
+        <div class="cloze-container">
+          <div class="cloze-title">🌳 A Day in the Park</div>
+          <div class="cloze-text" id="cloze2-text"></div>
+          <div style="text-align:center; margin-top:15px;">
+            <button class="check-btn" onclick="checkCloze(2)">Проверить ✓</button>
+          </div>
+          <div class="feedback" id="cloze2-feedback"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: THROUGH / ACROSS -->
+    <div class="tab-content" id="tab-3">
+      <h2 class="topic-title">🔄 THROUGH и ACROSS</h2>
+      <p class="topic-subtitle">Через и сквозь — в чём разница?</p>
+
+      <div class="explanation-box">
+        <h3>Как запомнить?</h3>
+        <p><strong>THROUGH</strong> = <strong>СКВОЗЬ, ЧЕРЕЗ</strong> (внутри чего-то). Представь туннель 🚇 — ты идёшь внутри него от начала до конца.</p>
+        <p style="margin-top:10px;"><strong>ACROSS</strong> = <strong>ЧЕРЕЗ</strong> (по поверхности, от одного края к другому). Представь мост через реку .</p>
+        <p style="margin-top:10px;">💡 <strong>Разница:</strong> THROUGH = внутри (3D), ACROSS = по поверхности (2D).</p>
+      </div>
+
+      <div class="examples-grid">
+        <div class="example-card">
+          <div class="emoji-icon">🚇</div>
+          <div class="preposition">THROUGH</div>
+          <div class="meaning">сквозь, через</div>
+          <div class="sentence">We walk <strong>through</strong> the tunnel.</div>
+          <div class="translation">Мы идём через туннель.</div>
+        </div>
+        <div class="example-card">
+          <div class="emoji-icon">🌲🌳</div>
+          <div class="preposition">THROUGH</div>
+          <div class="meaning">сквозь</div>
+          <div class="sentence">The deer runs <strong>through</strong> the forest.</div>
+          <div class="translation">Олень бежит сквозь лес.</div>
+        </div>
+        <div class="example-card">
+          <div class="emoji-icon">🏊‍♀️</div>
+          <div class="preposition">ACROSS</div>
+          <div class="meaning">через</div>
+          <div class="sentence">She swims <strong>across</strong> the river.</div>
+          <div class="translation">Она плывёт через реку.</div>
+        </div>
+        <div class="example-card">
+          <div class="emoji-icon">🚶‍♂️🛣️</div>
+          <div class="preposition">ACROSS</div>
+          <div class="meaning">через</div>
+          <div class="sentence">He walks <strong>across</strong> the street.</div>
+          <div class="translation">Он переходит через улицу.</div>
+        </div>
+      </div>
+
+      <div class="quiz-section">
+        <div class="quiz-header">
+          <div class="quiz-title">🎮 Квиз: THROUGH или ACROSS?</div>
+          <div class="quiz-progress">Вопрос <span id="q3-num">1</span>/10</div>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="q3-progress" style="width:10%"></div></div>
+        <div id="q3-container"></div>
+        <button class="next-btn" id="q3-next" onclick="nextQuestion(3)">Следующий вопрос ➡️</button>
+        <div class="quiz-result" id="q3-result"></div>
+      </div>
+
+      <div class="quiz-section" style="margin-top:30px;">
+        <div class="quiz-title" style="margin-bottom:20px;">✏️ Впиши: through или across</div>
+        <div id="fill3-container"></div>
+      </div>
+    </div>
+
+    <!-- TAB 4: ALONG / PAST -->
+    <div class="tab-content" id="tab-4">
+      <h2 class="topic-title">➡️ ALONG и PAST</h2>
+      <p class="topic-subtitle">Вдоль и мимо</p>
+
+      <div class="explanation-box">
+        <h3>Как запомнить?</h3>
+        <p><strong>ALONG</strong> = <strong>ВДОЛЬ</strong> (параллельно чему-то). Представь, что ты идёшь вдоль реки 🏞️ — река рядом с тобой.</p>
+        <p style="margin-top:10px;"><strong>PAST</strong> = <strong>МИМО</strong> (пройти рядом и дальше). Представь, что ты проходишь мимо школы 🏫 — ты не заходишь.</p>
+        <p style="margin-top:10px;">💡 <strong>Разница:</strong> ALONG = долго идти рядом, PAST = быстро пройти мимо.</p>
+      </div>
+
+      <div class="examples-grid">
+        <div class="example-card">
+          <div class="emoji-icon">🚶‍♀️🏞️</div>
+          <div class="preposition">ALONG</div>
+          <div class="meaning">вдоль</div>
+          <div class="sentence">We walk <strong>along</strong> the river.</div>
+          <div class="translation">Мы гуляем вдоль реки.</div>
+        </div>
+        <div class="example-card">
+          <div class="emoji-icon">‍♂️🛣️</div>
+          <div class="preposition">ALONG</div>
+          <div class="meaning">вдоль</div>
+          <div class="sentence">They run <strong>along</strong> the beach.</div>
+          <div class="translation">Они бегут вдоль пляжа.</div>
+        </div>
+        <div class="example-card">
+          <div class="emoji-icon">🚶‍♂️🏫</div>
+          <div class="preposition">PAST</div>
+          <div class="meaning">мимо</div>
+          <div class="sentence">He walks <strong>past</strong> the school.</div>
+          <div class="translation">Он проходит мимо школы.</div>
+        </div>
+        <div class="example-card">
+          <div class="emoji-icon">🚗➡️</div>
+          <div class="preposition">PAST</div>
+          <div class="meaning">мимо</div>
+          <div class="sentence">The car drives <strong>past</strong> the shop.</div>
+          <div class="translation">Машина проезжает мимо магазина.</div>
+        </div>
+      </div>
+
+      <div class="quiz-section">
+        <div class="quiz-header">
+          <div class="quiz-title">🎮 Квиз: ALONG или PAST?</div>
+          <div class="quiz-progress">Вопрос <span id="q4-num">1</span>/10</div>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="q4-progress" style="width:10%"></div></div>
+        <div id="q4-container"></div>
+        <button class="next-btn" id="q4-next" onclick="nextQuestion(4)">Следующий вопрос ➡️</button>
+        <div class="quiz-result" id="q4-result"></div>
+      </div>
+
+      <div class="quiz-section" style="margin-top:30px;">
+        <div class="quiz-title" style="margin-bottom:20px;">📖 Прочитай текст и заполни пропуски</div>
+        <div class="cloze-container">
+          <div class="cloze-title">🌅 My Morning Walk</div>
+          <div class="cloze-text" id="cloze4-text"></div>
+          <div style="text-align:center; margin-top:15px;">
+            <button class="check-btn" onclick="checkCloze(4)">Проверить ✓</button>
+          </div>
+          <div class="feedback" id="cloze4-feedback"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 5: TOWARDS -->
+    <div class="tab-content" id="tab-5">
+      <h2 class="topic-title">🎯 TOWARDS</h2>
+      <p class="topic-subtitle">По направлению к чему-то</p>
+
+      <div class="explanation-box">
+        <h3>Как запомнить?</h3>
+        <p><strong>TOWARDS</strong> = <strong>ПО НАПРАВЛЕНИЮ К</strong>, <strong>К</strong> (движение в сторону чего-то или кого-то). Представь, что ты идёшь к другу 👫.</p>
+        <p style="margin-top:10px;">💡 <strong>Подсказка:</strong> "towards" всегда показывает направление движения к цели. Как стрелка ➡️!</p>
+      </div>
+
+      <div class="examples-grid">
+        <div class="example-card">
+          <div class="emoji-icon">🚶‍♀️</div>
+          <div class="preposition">TOWARDS</div>
+          <div class="meaning">по направлению к</div>
+          <div class="sentence">She walks <strong>towards</strong> the school.</div>
+          <div class="translation">Она идёт к школе.</div>
+        </div>
+        <div class="example-card">
+          <div class="emoji-icon">👦</div>
+          <div class="preposition">TOWARDS</div>
+          <div class="meaning">к</div>
+          <div class="sentence">The dog runs <strong>towards</strong> the boy.</div>
+          <div class="translation">Собака бежит к мальчику.</div>
+        </div>
+        <div class="example-card">
+          <div class="emoji-icon">🚗🌆</div>
+          <div class="preposition">TOWARDS</div>
+          <div class="meaning">по направлению к</div>
+          <div class="sentence">We drive <strong>towards</strong> the city.</div>
+          <div class="translation">Мы едем по направлению к городу.</div>
+        </div>
+        <div class="example-card">
+          <div class="emoji-icon">🌅</div>
+          <div class="preposition">TOWARDS</div>
+          <div class="meaning">в сторону</div>
+          <div class="sentence">He looks <strong>towards</strong> the sea.</div>
+          <div class="translation">Он смотрит в сторону моря.</div>
+        </div>
+      </div>
+
+      <div class="quiz-section">
+        <div class="quiz-header">
+          <div class="quiz-title">🎮 Квиз: TOWARDS и другие</div>
+          <div class="quiz-progress">Вопрос <span id="q5-num">1</span>/10</div>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="q5-progress" style="width:10%"></div></div>
+        <div id="q5-container"></div>
+        <button class="next-btn" id="q5-next" onclick="nextQuestion(5)">Следующий вопрос ➡️</button>
+        <div class="quiz-result" id="q5-result"></div>
+      </div>
+
+      <div class="quiz-section" style="margin-top:30px;">
+        <div class="quiz-title" style="margin-bottom:20px;">✏️ Впиши правильный предлог</div>
+        <div id="fill5-container"></div>
+      </div>
+    </div>
+
+    <!-- TAB 6: UP / DOWN -->
+    <div class="tab-content" id="tab-6">
+      <h2 class="topic-title">⬆️️ UP и DOWN</h2>
+      <p class="topic-subtitle">Вверх и вниз — самые простые!</p>
+
+      <div class="explanation-box">
+        <h3>Как запомнить?</h3>
+        <p><strong>UP</strong> = <strong>ВВЕРХ</strong> (движение вверх). Представь, что ты поднимаешься по лестнице 🪜 или взбираешься на гору ⛰️.</p>
+        <p style="margin-top:10px;"><strong>DOWN</strong> = <strong>ВНИЗ</strong> (движение вниз). Представь, что ты спускаешься с горы 🏔️ или падаешь вниз.</p>
+        <p style="margin-top:10px;">💡 <strong>Подсказка:</strong> UP и DOWN — полная противоположность! Как лифт 🛗.</p>
+      </div>
+
+      <div class="examples-grid">
+        <div class="example-card">
+          <div class="emoji-icon">‍♂️⛰️</div>
+          <div class="preposition">UP</div>
+          <div class="meaning">вверх</div>
+          <div class="sentence">He climbs <strong>up</strong> the mountain.</div>
+          <div class="translation">Он взбирается вверх по горе.</div>
+        </div>
+        <div class="example-card">
+          <div class="emoji-icon">🪜⬆️</div>
+          <div class="preposition">UP</div>
+          <div class="meaning">вверх</div>
+          <div class="sentence">She goes <strong>up</strong> the stairs.</div>
+          <div class="translation">Она поднимается вверх по лестнице.</div>
+        </div>
+        <div class="example-card">
+          <div class="emoji-icon">🍎⬇️</div>
+          <div class="preposition">DOWN</div>
+          <div class="meaning">вниз</div>
+          <div class="sentence">The apple falls <strong>down</strong> the tree.</div>
+          <div class="translation">Яблоко падает вниз с дерева.</div>
+        </div>
+        <div class="example-card">
+          <div class="emoji-icon">🏃‍♀️🏔️</div>
+          <div class="preposition">DOWN</div>
+          <div class="meaning">вниз</div>
+          <div class="sentence">They run <strong>down</strong> the hill.</div>
+          <div class="translation">Они бегут вниз по холму.</div>
+        </div>
+      </div>
+
+      <div class="quiz-section">
+        <div class="quiz-header">
+          <div class="quiz-title">🎮 Квиз: UP или DOWN?</div>
+          <div class="quiz-progress">Вопрос <span id="q6-num">1</span>/10</div>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="q6-progress" style="width:10%"></div></div>
+        <div id="q6-container"></div>
+        <button class="next-btn" id="q6-next" onclick="nextQuestion(6)">Следующий вопрос ➡️</button>
+        <div class="quiz-result" id="q6-result"></div>
+      </div>
+
+      <div class="quiz-section" style="margin-top:30px;">
+        <div class="quiz-title" style="margin-bottom:20px;">📖 Прочитай и заполни пропуски</div>
+        <div class="cloze-container">
+          <div class="cloze-title">🏃‍♂️ A Hiking Adventure</div>
+          <div class="cloze-text" id="cloze6-text"></div>
+          <div style="text-align:center; margin-top:15px;">
+            <button class="check-btn" onclick="checkCloze(6)">Проверить ✓</button>
+          </div>
+          <div class="feedback" id="cloze6-feedback"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 7: ИТОГОВЫЙ ТЕСТ -->
+    <div class="tab-content" id="tab-7">
+      <h2 class="topic-title">🏆 Итоговый тест</h2>
+      <p class="topic-subtitle">Проверь всё, что ты выучил!</p>
+
+      <div class="explanation-box">
+        <h3>Что тебя ждёт?</h3>
+        <p>В этом тесте <strong>10 вопросов</strong> по всем предлогам движения, которые ты изучил. Выбери правильный предлог для каждого предложения. Удачи! 🍀</p>
+        <p style="margin-top:10px;">💡 <strong>Совет:</strong> Внимательно читай перевод — он поможет выбрать правильный ответ!</p>
+      </div>
+
+      <div class="quiz-section">
+        <div class="quiz-header">
+          <div class="quiz-title">🏆 Финальный квиз</div>
+          <div class="quiz-progress">Вопрос <span id="q7-num">1</span>/10</div>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="q7-progress" style="width:10%"></div></div>
+        <div id="q7-container"></div>
+        <button class="next-btn" id="q7-next" onclick="nextQuestion(7)">Следующий вопрос ➡️</button>
+        <div class="quiz-result" id="q7-result"></div>
+      </div>
+
+      <div class="quiz-section" style="margin-top:30px;">
+        <div class="quiz-title" style="margin-bottom:20px;">📖 Большой текст: Вставь все предлоги</div>
+        <div class="cloze-container">
+          <div class="cloze-title">🎒 A Day at School</div>
+          <div class="cloze-text" id="cloze7-text"></div>
+          <div style="text-align:center; margin-top:15px;">
+            <button class="check-btn" onclick="checkCloze(7)">Проверить всё ✓</button>
+          </div>
+          <div class="feedback" id="cloze7-feedback"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+// ============ ЗВУКОВОЙ ДВИЖОК ============
+let soundEnabled = true;
+let audioCtx = null;
+
+function initAudio() {
+  if (!audioCtx) {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  }
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+}
+
+function playTone(freq, duration, type = 'sine', volume = 0.3) {
+  if (!soundEnabled || !audioCtx) return;
+  try {
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    gain.gain.setValueAtTime(volume, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + duration);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + duration);
+  } catch(e) {}
+}
+
+function playCorrect() {
+  initAudio();
+  playTone(523.25, 0.12, 'sine', 0.25);
+  setTimeout(() => playTone(659.25, 0.12, 'sine', 0.25), 80);
+  setTimeout(() => playTone(783.99, 0.18, 'sine', 0.25), 160);
+}
+
+function playWrong() {
+  initAudio();
+  playTone(200, 0.2, 'sawtooth', 0.15);
+  setTimeout(() => playTone(150, 0.25, 'sawtooth', 0.15), 150);
+}
+
+function playClick() {
+  initAudio();
+  playTone(800, 0.05, 'sine', 0.1);
+}
+
+function playHint() {
+  initAudio();
+  playTone(1046.5, 0.1, 'triangle', 0.15);
+}
+
+function playSuccess() {
+  initAudio();
+  const notes = [523.25, 659.25, 783.99, 1046.5];
+  notes.forEach((n, i) => setTimeout(() => playTone(n, 0.2, 'sine', 0.25), i * 120));
+}
+
+function playTab() {
+  initAudio();
+  playTone(600, 0.06, 'sine', 0.1);
+}
+
+function toggleSound() {
+  soundEnabled = !soundEnabled;
+  document.getElementById('soundBtn').textContent = soundEnabled ? '🔊' : '';
+  if (soundEnabled) { initAudio(); playClick(); }
+}
+
+// ============ ДАННЫЕ КВИЗОВ ============
+const quizzes = {
+  0: [
+    {q: "The cat jumps ___ the box. (внутрь)", options: ["into", "past", "along"], correct: 0},
+    {q: "The bird flies ___ the house. (над)", options: ["under", "over", "into"], correct: 1},
+    {q: "We walk ___ the street. (вдоль)", options: ["over", "into", "along"], correct: 2},
+    {q: "She runs ___ the hill. (вверх)", options: ["down", "up", "past"], correct: 1},
+    {q: "Предлоги движения показывают...", options: ["время", "направление", "цвет"], correct: 1},
+    {q: "He comes ___ the house. (из)", options: ["into", "out of", "over"], correct: 1},
+    {q: "The ball rolls ___ the bed. (под)", options: ["over", "under", "up"], correct: 1},
+    {q: "They swim ___ the river. (через)", options: ["across", "into", "up"], correct: 0},
+    {q: "She walks ___ the school. (к)", options: ["past", "towards", "under"], correct: 1},
+    {q: "He runs ___ the stairs. (вниз)", options: ["up", "down", "over"], correct: 1}
+  ],
+  1: [
+    {q: "She goes ___ the shop. (внутрь)", options: ["into", "out of", "over"], correct: 0},
+    {q: "The cat jumps ___ the box. (внутрь)", options: ["out of", "into", "past"], correct: 1},
+    {q: "He comes ___ the house. (из)", options: ["into", "out of", "along"], correct: 1},
+    {q: "The fish jumps ___ the water. (из)", options: ["into", "out of", "under"], correct: 1},
+    {q: "They walk ___ the room. (в)", options: ["into", "out of", "past"], correct: 0},
+    {q: "The bird flies ___ the cage. (из)", options: ["into", "out of", "over"], correct: 1},
+    {q: "She puts the book ___ the bag. (в)", options: ["into", "out of", "under"], correct: 0},
+    {q: "He takes the apple ___ the fridge. (из)", options: ["into", "out of", "along"], correct: 1},
+    {q: "The children run ___ the classroom. (в)", options: ["into", "out of", "past"], correct: 0},
+    {q: "We come ___ the cinema. (из)", options: ["into", "out of", "over"], correct: 1}
+  ],
+  2: [
+    {q: "The plane flies ___ the city. (над)", options: ["under", "over", "into"], correct: 1},
+    {q: "The dog jumps ___ the fence. (через)", options: ["over", "under", "into"], correct: 0},
+    {q: "The cat hides ___ the chair. (под)", options: ["over", "under", "along"], correct: 1},
+    {q: "The ball rolls ___ the bed. (под)", options: ["over", "under", "past"], correct: 1},
+    {q: "We walk ___ the bridge. (над)", options: ["under", "over", "into"], correct: 1},
+    {q: "The mouse runs ___ the table. (под)", options: ["over", "under", "along"], correct: 1},
+    {q: "The bird flies ___ the trees. (над)", options: ["under", "over", "into"], correct: 1},
+    {q: "She crawls ___ the fence. (под)", options: ["over", "under", "past"], correct: 1},
+    {q: "He jumps ___ the puddle. (через)", options: ["over", "under", "into"], correct: 0},
+    {q: "The shoes are ___ the bed. (под)", options: ["over", "under", "along"], correct: 1}
+  ],
+  3: [
+    {q: "We walk ___ the tunnel. (сквозь)", options: ["across", "through", "over"], correct: 1},
+    {q: "The deer runs ___ the forest. (сквозь)", options: ["across", "through", "under"], correct: 1},
+    {q: "She swims ___ the river. (через)", options: ["through", "across", "into"], correct: 1},
+    {q: "He walks ___ the street. (через)", options: ["through", "across", "under"], correct: 1},
+    {q: "The train goes ___ the mountain. (сквозь)", options: ["across", "through", "over"], correct: 1},
+    {q: "They sail ___ the lake. (через)", options: ["through", "across", "into"], correct: 1},
+    {q: "We drive ___ the city. (сквозь)", options: ["across", "through", "under"], correct: 1},
+    {q: "She walks ___ the square. (через)", options: ["through", "across", "into"], correct: 1},
+    {q: "The light shines ___ the window. (сквозь)", options: ["across", "through", "over"], correct: 1},
+    {q: "He runs ___ the field. (через)", options: ["through", "across", "under"], correct: 1}
+  ],
+  4: [
+    {q: "We walk ___ the river. (вдоль)", options: ["past", "along", "into"], correct: 1},
+    {q: "They run ___ the beach. (вдоль)", options: ["past", "along", "over"], correct: 1},
+    {q: "He walks ___ the school. (мимо)", options: ["along", "past", "into"], correct: 1},
+    {q: "The car drives ___ the shop. (мимо)", options: ["along", "past", "under"], correct: 1},
+    {q: "She strolls ___ the park. (вдоль)", options: ["past", "along", "over"], correct: 1},
+    {q: "We cycle ___ the canal. (вдоль)", options: ["past", "along", "into"], correct: 1},
+    {q: "He runs ___ the library. (мимо)", options: ["along", "past", "under"], correct: 1},
+    {q: "They walk ___ the road. (вдоль)", options: ["past", "along", "into"], correct: 1},
+    {q: "She walks ___ the hospital. (мимо)", options: ["along", "past", "over"], correct: 1},
+    {q: "We drive ___ the coast. (вдоль)", options: ["past", "along", "into"], correct: 1}
+  ],
+  5: [
+    {q: "She walks ___ the school. (к)", options: ["past", "towards", "under"], correct: 1},
+    {q: "The dog runs ___ the boy. (к)", options: ["past", "towards", "along"], correct: 1},
+    {q: "We drive ___ the city. (по направлению к)", options: ["past", "towards", "into"], correct: 1},
+    {q: "He looks ___ the sea. (в сторону)", options: ["past", "towards", "under"], correct: 1},
+    {q: "They walk ___ the park. (к)", options: ["past", "towards", "along"], correct: 1},
+    {q: "The bird flies ___ the tree. (к)", options: ["past", "towards", "under"], correct: 1},
+    {q: "She runs ___ the bus stop. (к)", options: ["past", "towards", "into"], correct: 1},
+    {q: "He moves ___ the door. (к)", options: ["past", "towards", "along"], correct: 1},
+    {q: "We walk ___ the station. (по направлению к)", options: ["past", "towards", "under"], correct: 1},
+    {q: "The cat walks ___ the mouse. (к)", options: ["past", "towards", "into"], correct: 1}
+  ],
+  6: [
+    {q: "He climbs ___ the mountain. (вверх)", options: ["down", "up", "past"], correct: 1},
+    {q: "She goes ___ the stairs. (вверх)", options: ["down", "up", "along"], correct: 1},
+    {q: "The apple falls ___ the tree. (вниз)", options: ["up", "down", "over"], correct: 1},
+    {q: "They run ___ the hill. (вниз)", options: ["up", "down", "past"], correct: 1},
+    {q: "We walk ___ the escalator. (вверх)", options: ["down", "up", "along"], correct: 1},
+    {q: "The ball rolls ___ the slope. (вниз)", options: ["up", "down", "over"], correct: 1},
+    {q: "She climbs ___ the ladder. (вверх)", options: ["down", "up", "past"], correct: 1},
+    {q: "He walks ___ the path. (вниз)", options: ["up", "down", "along"], correct: 1},
+    {q: "They go ___ the elevator. (вверх)", options: ["down", "up", "past"], correct: 1},
+    {q: "The leaf falls ___ the branch. (вниз)", options: ["up", "down", "over"], correct: 1}
+  ],
+  7: [
+    {q: "She goes ___ the shop. (внутрь)", options: ["into", "past", "along"], correct: 0},
+    {q: "The bird flies ___ the house. (над)", options: ["under", "over", "into"], correct: 1},
+    {q: "We walk ___ the river. (вдоль)", options: ["past", "along", "into"], correct: 1},
+    {q: "He comes ___ the house. (из)", options: ["into", "out of", "over"], correct: 1},
+    {q: "The cat hides ___ the chair. (под)", options: ["over", "under", "along"], correct: 1},
+    {q: "She swims ___ the river. (через)", options: ["through", "across", "into"], correct: 1},
+    {q: "He walks ___ the school. (мимо)", options: ["along", "past", "into"], correct: 1},
+    {q: "The dog runs ___ the boy. (к)", options: ["past", "towards", "along"], correct: 1},
+    {q: "They run ___ the hill. (вниз)", options: ["up", "down", "past"], correct: 1},
+    {q: "We walk ___ the tunnel. (сквозь)", options: ["across", "through", "over"], correct: 1}
+  ]
+};
+
+// ============ ЗАДАНИЯ НА ВПИСЫВАНИЕ ============
+const fillTasks = {
+  0: [
+    { sentence: "She walks ___ the room. (в)", answer: "into", hint: "Движение внутрь" },
+    { sentence: "The bird flies ___ the house. (над)", answer: "over", hint: "Сверху" },
+    { sentence: "We walk ___ the river. (вдоль)", answer: "along", hint: "Параллельно чему-то" },
+    { sentence: "He climbs ___ the hill. (вверх)", answer: "up", hint: "Направление вверх" },
+    { sentence: "The cat jumps ___ the box. (внутрь)", answer: "into", hint: "Внутрь чего-то" }
+  ],
+  1: [
+    { sentence: "She goes ___ the shop. (внутрь)", answer: "into", hint: "Движение внутрь" },
+    { sentence: "He comes ___ the house. (из)", answer: "out of", hint: "Изнутри наружу" },
+    { sentence: "The cat jumps ___ the box. (внутрь)", answer: "into", hint: "Внутрь" },
+    { sentence: "The fish jumps ___ the water. (из)", answer: "out of", hint: "Наружу" },
+    { sentence: "They walk ___ the room. (в)", answer: "into", hint: "Внутрь" }
+  ],
+  3: [
+    { sentence: "We walk ___ the tunnel. (сквозь)", answer: "through", hint: "Внутри чего-то" },
+    { sentence: "She swims ___ the river. (через)", answer: "across", hint: "По поверхности" },
+    { sentence: "The deer runs ___ the forest. (сквозь)", answer: "through", hint: "Внутри леса" },
+    { sentence: "He walks ___ the street. (через)", answer: "across", hint: "От края к краю" },
+    { sentence: "The train goes ___ the mountain. (сквозь)", answer: "through", hint: "Внутри" }
+  ],
+  5: [
+    { sentence: "She walks ___ the school. (к)", answer: "towards", hint: "По направлению к" },
+    { sentence: "The dog runs ___ the boy. (к)", answer: "towards", hint: "В сторону" },
+    { sentence: "We drive ___ the city. (к)", answer: "towards", hint: "По направлению к" },
+    { sentence: "He looks ___ the sea. (в сторону)", answer: "towards", hint: "Направление взгляда" },
+    { sentence: "They walk ___ the park. (к)", answer: "towards", hint: "К цели" }
+  ]
+};
+
+// ============ ТЕКСТЫ С ПРОПУСКАМИ (CLOZE) ============
+const clozeTexts = {
+  2: {
+    parts: [
+      "It's a sunny day! Tom walks ",
+      { answer: "over", hint: "над", after: " the bridge." },
+      " He sees a bird flying ",
+      { answer: "over", hint: "над", after: " the trees." },
+      " Under the bridge, a cat hides ",
+      { answer: "under", hint: "под", after: " a box." },
+      " A ball rolls ",
+      { answer: "under", hint: "под", after: " the bridge too!" }
+    ]
+  },
+  4: {
+    parts: [
+      "Every morning, I walk ",
+      { answer: "along", hint: "вдоль", after: " the river." },
+      " I pass ",
+      { answer: "past", hint: "мимо", after: " the school." },
+      " Then I walk ",
+      { answer: "along", hint: "вдоль", after: " the park." },
+      " I run ",
+      { answer: "past", hint: "мимо", after: " the shop and go home." }
+    ]
+  },
+  6: {
+    parts: [
+      "We go hiking! We climb ",
+      { answer: "up", hint: "вверх", after: " the mountain." },
+      " The view is amazing! Then we walk ",
+      { answer: "down", hint: "вниз", after: " the hill." },
+      " A bird flies ",
+      { answer: "up", hint: "вверх", after: " to the sky." },
+      " An apple falls ",
+      { answer: "down", hint: "вниз", after: " from the tree." }
+    ]
+  },
+  7: {
+    parts: [
+      "In the morning, I walk ",
+      { answer: "towards", hint: "к", after: " the school." },
+      " I go ",
+      { answer: "into", hint: "внутрь", after: " the classroom." },
+      " After school, I come ",
+      { answer: "out of", hint: "из", after: " the school." },
+      " I walk ",
+      { answer: "along", hint: "вдоль", after: " the street." },
+      " I pass ",
+      { answer: "past", hint: "мимо", after: " the shop." },
+      " I climb ",
+      { answer: "up", hint: "вверх", after: " the stairs." },
+      " Then I go ",
+      { answer: "into", hint: "внутрь", after: " my house." },
+      " I run ",
+      { answer: "across", hint: "через", after: " the room to my bed!" }
+    ]
+  }
+};
+
+// ============ СОСТОЯНИЕ ============
+const quizState = {};
+let totalScore = 0;
+let completedCount = 0;
+let streak = 0;
+const completedTabs = new Set();
+const completedFills = {};
+const completedClozes = {};
+
+// ============ ИНИЦИАЛИЗАЦИЯ ============
+function initQuiz(tabNum) {
+  quizState[tabNum] = { current: 0, score: 0, answered: false };
+  renderQuestion(tabNum);
+  if (fillTasks[tabNum]) renderFillTask(tabNum);
+  if (clozeTexts[tabNum]) renderCloze(tabNum);
+}
+
+function renderQuestion(tabNum) {
+  const state = quizState[tabNum];
+  const quiz = quizzes[tabNum];
+  if (!quiz) return;
+  const q = quiz[state.current];
+  const container = document.getElementById(`q${tabNum}-container`);
+  
+  document.getElementById(`q${tabNum}-num`).textContent = state.current + 1;
+  document.getElementById(`q${tabNum}-progress`).style.width = ((state.current + 1) / quiz.length * 100) + '%';
+  
+  container.innerHTML = `
+    <div class="quiz-question">
+      <div class="q-number">Вопрос ${state.current + 1} из ${quiz.length}</div>
+      <div class="q-text">${q.q}</div>
+      <div class="quiz-options">
+        ${q.options.map((opt, i) => `
+          <button class="quiz-option" onclick="checkAnswer(${tabNum}, ${i})">${opt}</button>
+        `).join('')}
+      </div>
+      <div class="feedback" id="feedback-${tabNum}"></div>
+    </div>
+  `;
+  
+  document.getElementById(`q${tabNum}-next`).classList.remove('show');
+  document.getElementById(`q${tabNum}-result`).classList.remove('show');
+}
+
+function checkAnswer(tabNum, optionIndex) {
+  const state = quizState[tabNum];
+  if (state.answered) return;
+  state.answered = true;
+  
+  const quiz = quizzes[tabNum];
+  const q = quiz[state.current];
+  const buttons = document.querySelectorAll(`#q${tabNum}-container .quiz-option`);
+  const feedback = document.getElementById(`feedback-${tabNum}`);
+  
+  buttons.forEach(btn => btn.disabled = true);
+  
+  if (optionIndex === q.correct) {
+    buttons[optionIndex].classList.add('correct');
+    state.score++;
+    totalScore++;
+    streak++;
+    playCorrect();
+    feedback.className = 'feedback show correct';
+    const praises = ['🎉 Отлично!', '⭐ Правильно!', '👏 Молодец!', ' Супер!', '✨ Верно!', '🌟 Класс!'];
+    feedback.textContent = praises[Math.floor(Math.random() * praises.length)] + ' +1 очко';
+  } else {
+    buttons[optionIndex].classList.add('wrong');
+    buttons[q.correct].classList.add('correct');
+    streak = 0;
+    playWrong();
+    feedback.className = 'feedback show wrong';
+    feedback.textContent = ` Неправильно. Правильный ответ: ${q.options[q.correct]}`;
+  }
+  
+  updateScoreBoard();
+  
+  const nextBtn = document.getElementById(`q${tabNum}-next`);
+  if (state.current < quiz.length - 1) {
+    nextBtn.textContent = 'Следующий вопрос ➡️';
+  } else {
+    nextBtn.textContent = 'Показать результат 🏆';
+  }
+  nextBtn.classList.add('show');
+}
+
+function nextQuestion(tabNum) {
+  const state = quizState[tabNum];
+  const quiz = quizzes[tabNum];
+  
+  if (state.current < quiz.length - 1) {
+    state.current++;
+    state.answered = false;
+    renderQuestion(tabNum);
+  } else {
+    showResult(tabNum);
+  }
+}
+
+function showResult(tabNum) {
+  const state = quizState[tabNum];
+  const quiz = quizzes[tabNum];
+  const resultDiv = document.getElementById(`q${tabNum}-result`);
+  const percentage = Math.round((state.score / quiz.length) * 100);
+  
+  let stars = '', message = '', emoji = '';
+  if (percentage === 100) { stars = '⭐⭐⭐⭐⭐'; message = 'Идеально! Ты настоящий эксперт!'; emoji = '🏆'; playSuccess(); }
+  else if (percentage >= 80) { stars = '⭐⭐⭐⭐'; message = 'Отлично! Почти всё правильно!'; emoji = '🎉'; playSuccess(); }
+  else if (percentage >= 60) { stars = '⭐⭐⭐'; message = 'Хорошо! Но есть куда расти!'; emoji = ''; playTone(600, 0.3, 'sine', 0.2); }
+  else if (percentage >= 40) { stars = '⭐⭐'; message = 'Неплохо, но нужно повторить!'; emoji = ''; }
+  else { stars = '⭐'; message = 'Стоит ещё раз изучить материал!'; emoji = '💪'; }
+  
+  resultDiv.innerHTML = `
+    <h2>${emoji} Результат квиза</h2>
+    <div class="stars">${stars}</div>
+    <div class="score">${state.score} / ${quiz.length}</div>
+    <div class="message">${message}</div>
+    <div style="font-size:1.2em; margin-top:15px;">Правильных ответов: ${percentage}%</div>
+    <button class="restart-btn" onclick="restartQuiz(${tabNum})">🔄 Пройти ещё раз</button>
+  `;
+  
+  resultDiv.classList.add('show');
+  document.getElementById(`q${tabNum}-next`).classList.remove('show');
+  
+  if (!completedTabs.has(tabNum)) {
+    completedTabs.add(tabNum);
+    completedCount++;
+    updateTabStars();
+    updateScoreBoard();
+  }
+}
+
+function restartQuiz(tabNum) {
+  quizState[tabNum] = { current: 0, score: 0, answered: false };
+  renderQuestion(tabNum);
+}
+
+// ============ ЗАДАНИЯ НА ВПИСЫВАНИЕ ============
+function renderFillTask(tabNum) {
+  const tasks = fillTasks[tabNum];
+  if (!tasks) return;
+  const container = document.getElementById(`fill${tabNum}-container`);
+  container.innerHTML = tasks.map((t, i) => `
+    <div class="fill-blank-container">
+      <div class="fill-sentence">
+        ${t.sentence.replace('___', '<span class="blank-line">______</span>')}
+        <button class="hint-btn" onclick="showFillHint(${tabNum}, ${i})" title="Подсказка">?</button>
+      </div>
+      <div class="hint-text" id="fill-hint-${tabNum}-${i}">💡 ${t.hint}</div>
+      <div style="text-align:center;">
+        <input type="text" class="fill-input" id="fill-input-${tabNum}-${i}" placeholder="Впиши предлог">
+        <button class="check-btn" onclick="checkFill(${tabNum}, ${i})" style="margin-left:10px;">Проверить</button>
+      </div>
+      <div class="feedback" id="fill-feedback-${tabNum}-${i}"></div>
+    </div>
+  `).join('');
+}
+
+function showFillHint(tabNum, i) {
+  playHint();
+  document.getElementById(`fill-hint-${tabNum}-${i}`).classList.add('show');
+}
+
+function checkFill(tabNum, i) {
+  const task = fillTasks[tabNum][i];
+  const input = document.getElementById(`fill-input-${tabNum}-${i}`);
+  const feedback = document.getElementById(`fill-feedback-${tabNum}-${i}`);
+  const userAnswer = input.value.trim().toLowerCase();
+  
+  if (userAnswer === task.answer.toLowerCase()) {
+    input.classList.add('correct');
+    input.classList.remove('wrong');
+    feedback.className = 'feedback show correct';
+    feedback.textContent = '✅ Правильно! Молодец!';
+    playCorrect();
+    totalScore++;
+    streak++;
+    if (!completedFills[`${tabNum}-${i}`]) {
+      completedFills[`${tabNum}-${i}`] = true;
+      updateScoreBoard();
+    }
+  } else {
+    input.classList.add('wrong');
+    input.classList.remove('correct');
+    feedback.className = 'feedback show wrong';
+    feedback.textContent = `❌ Неправильно. Правильный ответ: ${task.answer}`;
+    playWrong();
+    streak = 0;
+    updateScoreBoard();
+  }
+}
+
+// ============ ТЕКСТЫ С ПРОПУСКАМИ (CLOZE) ============
+function renderCloze(tabNum) {
+  const cloze = clozeTexts[tabNum];
+  if (!cloze) return;
+  const container = document.getElementById(`cloze${tabNum}-text`);
+  
+  let html = '';
+  cloze.parts.forEach((part, i) => {
+    if (typeof part === 'string') {
+      html += part;
+    } else {
+      html += `<input type="text" class="blank-input" id="cloze-${tabNum}-${i}" placeholder="???" data-answer="${part.answer}">`;
+      html += `<button class="cloze-hint-btn" onclick="revealClozeHint(${tabNum}, ${i}, '${part.answer}')">💡</button>`;
+      html += part.after || '';
+    }
+  });
+  
+  container.innerHTML = html;
+}
+
+function revealClozeHint(tabNum, i, answer) {
+  playHint();
+  const input = document.getElementById(`cloze-${tabNum}-${i}`);
+  const btn = event.target;
+  if (input.value === '') {
+    input.value = answer;
+    input.style.background = '#FEE440';
+    btn.classList.add('revealed');
+    btn.textContent = '✓';
+  }
+}
+
+function checkCloze(tabNum) {
+  const cloze = clozeTexts[tabNum];
+  if (!cloze) return;
+  
+  let correct = 0;
+  let total = 0;
+  
+  cloze.parts.forEach((part, i) => {
+    if (typeof part === 'object') {
+      total++;
+      const input = document.getElementById(`cloze-${tabNum}-${i}`);
+      const userAnswer = input.value.trim().toLowerCase();
+      if (userAnswer === part.answer.toLowerCase()) {
+        input.classList.add('correct');
+        input.classList.remove('wrong');
+        correct++;
+      } else {
+        input.classList.add('wrong');
+        input.classList.remove('correct');
+      }
+    }
+  });
+  
+  const feedback = document.getElementById(`cloze${tabNum}-feedback`);
+  if (correct === total) {
+    feedback.className = 'feedback show correct';
+    feedback.textContent = `🎉 Отлично! Все ${total} предлогов правильные! +${total} очков`;
+    playSuccess();
+    totalScore += total;
+    streak++;
+    if (!completedClozes[tabNum]) {
+      completedClozes[tabNum] = true;
+      updateScoreBoard();
+    }
+  } else {
+    feedback.className = 'feedback show wrong';
+    feedback.textContent = `✅ Правильно: ${correct} из ${total}. Попробуй ещё раз!`;
+    playWrong();
+    streak = 0;
+    updateScoreBoard();
+  }
+}
+
+// ============ UI ФУНКЦИИ ============
+function updateScoreBoard() {
+  document.getElementById('totalScore').textContent = totalScore;
+  document.getElementById('completedCount').textContent = completedCount;
+  document.getElementById('streak').textContent = streak;
+}
+
+function updateTabStars() {
+  const buttons = document.querySelectorAll('.tab-btn');
+  buttons.forEach((btn, i) => {
+    if (completedTabs.has(i)) {
+      btn.classList.add('completed');
+    }
+  });
+}
+
+function showTab(tabNum) {
+  playTab();
+  document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  
+  document.getElementById(`tab-${tabNum}`).classList.add('active');
+  document.querySelectorAll('.tab-btn')[tabNum].classList.add('active');
+  
+  if (!quizState[tabNum]) {
+    initQuiz(tabNum);
+  }
+  
+  const backgrounds = [
+    'linear-gradient(135deg, #FF6B35 0%, #F15BB5 50%, #9B5DE5 100%)',
+    'linear-gradient(135deg, #06AED5 0%, #00F5D4 50%, #9B5DE5 100%)',
+    'linear-gradient(135deg, #FEE440 0%, #FF6B35 50%, #EF476F 100%)',
+    'linear-gradient(135deg, #9B5DE5 0%, #F15BB5 50%, #06AED5 100%)',
+    'linear-gradient(135deg, #00F5D4 0%, #FEE440 50%, #FF6B35 100%)',
+    'linear-gradient(135deg, #EF476F 0%, #FF6B35 50%, #FEE440 100%)',
+    'linear-gradient(135deg, #06AED5 0%, #9B5DE5 50%, #F15BB5 100%)',
+    'linear-gradient(135deg, #FEE440 0%, #FF6B35 50%, #EF476F 100%)'
+  ];
+  document.body.style.background = backgrounds[tabNum];
+  
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// Инициализация при загрузке
+document.addEventListener('DOMContentLoaded', () => {
+  initAudio();
+  initQuiz(0);
+  updateScoreBoard();
+});
+
+document.addEventListener('click', () => initAudio(), { once: true });
+</script>
+
+</body>
+</html>
+
